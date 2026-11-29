@@ -3,6 +3,9 @@ set -eu
 umask 077
 ROBOTUTOR_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export ROBOTUTOR_ROOT
+if [ "${1:-}" = "--research" ]; then
+  exec python3 "$ROBOTUTOR_ROOT/desktop/launch.py" "$@"
+fi
 : "${CARGO_TARGET_DIR:=$ROBOTUTOR_ROOT/lab/target}"
 export CARGO_TARGET_DIR
 cargo build --quiet --locked --manifest-path "$ROBOTUTOR_ROOT/desktop/native/Cargo.toml"

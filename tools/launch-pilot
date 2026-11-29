@@ -34,6 +34,9 @@ export CARGO_TARGET_DIR="$build/target" CARGO_HOME="$build/cargo" TMPDIR="$build
 export ROBOTUTOR_PORT=${ROBOTUTOR_PORT:-47321}
 state=${ROBOTUTOR_LMS_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/robotutor/lms}
 mkdir -p "$CARGO_TARGET_DIR" "$CARGO_HOME" "$TMPDIR" "$state"
+if [[ ${1:-} == --research ]]; then
+    exec python3 "$root/desktop/launch.py" "$@"
+fi
 export ROBOTUTOR_ROOT="$root"
 cargo build --quiet --locked --manifest-path "$root/desktop/native/Cargo.toml"
 cargo build --quiet --locked --manifest-path "$root/lab/Cargo.toml" --bin tutor

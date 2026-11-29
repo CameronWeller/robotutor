@@ -2,6 +2,22 @@
 
 Robotutor is a Rust tutor for one learner across visits. Start the desktop with Robotutor.command on macOS or Robotutor.cmd on Windows. Run the Linux lab suite with `cargo test --locked --manifest-path lab/Cargo.toml --all-targets`.
 
+## Research workspace
+
+The personal repository pairs the working tutor at `research/tutor` with its whitepaper and research history at `research/foundation`. Each directory is a private Git submodule. To open the pair, use a Git account with read access to both repositories and install the tutor's Rust and native desktop build dependencies.
+
+```sh
+python3 desktop/launch.py --research
+```
+
+On Windows, run `Robotutor.cmd --research`. On macOS or Linux, `./Robotutor.command --research` opens the same workspace. Add `--terminal` to resume the research profile in the terminal. Pass `--workspace /path/to/your/private/lessons` after `--terminal` to open a different learner folder. The launcher checks out missing modules at the commits recorded here and gives the tutor the corresponding compressed whitepaper to search. Inside a lesson, use `/search` followed by your question.
+
+Open `research/foundation/research/reading/annotated.html` for the uncompressed, annotated paper. The neighboring `foundation.json.gz` contains the machine-readable edition. The foundation's `research/README.md` leads to the current and historical source comparisons. The tutor's `docs/foundation/teaching-harness.md` covers lessons and setup for the GeoGebra and Ketcher editors.
+
+The source build needs Git, Python 3 and Rust with Cargo. On Linux the desktop also needs the GTK 3 and WebKitGTK 4.1 development libraries. On Unix the launcher reads your existing `~/.config/robotutor/pilot.env` build settings. Use a neighboring `research.env` when the private build needs its own cache, toolchain or editor installation. Both locations follow `XDG_CONFIG_HOME` when set.
+
+After a change to the pins, save any module work you want to keep and run `git submodule update --init --checkout -- research/tutor research/foundation`. Starting the public desktop without `--research` requires neither private module.
+
 For one learner's estimated unaided recall, use `/skills N`. The tutor rebuilds each objective's forecast from dated workspace checks and shows its source, number of delayed checks and forecast error when available. Luna receives the active objective's estimate while preparing ordinary lesson questions. [Model and evidence rules](docs/foundation/student-recall.md)
 
 Ordinary desktop lessons use Luna for teaching and lesson checks. To run trailing Astra review through the Codex subscription, start the desktop with `ROBOTUTOR_ASTRA_REVIEW=1` or use `tutor --astra` with a workspace. An explicitly set `OPENROUTER_SUPERVISOR_MODEL` enables paid idle supervision when subscription review is off.
