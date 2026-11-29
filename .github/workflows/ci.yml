@@ -27,17 +27,21 @@ jobs:
         run: |
           test ! -e logs/.archive-format
           git ls-remote --exit-code origin refs/heads/main > /dev/null
-          archive=$(git config -f .gitmodules --get submodule.logs.url)
-          if git ls-remote "$archive" > /dev/null 2> "$RUNNER_TEMP/archive-error"; then
-            echo "Contributor credentials could read the private archive."
-            exit 1
-          fi
-          grep -Fqi 'repository not found' "$RUNNER_TEMP/archive-error"
+          for module in logs research/tutor research/foundation; do
+            test ! -e "$module/.git"
+            url=$(git config -f .gitmodules --get "submodule.$module.url")
+            if git ls-remote "$url" > /dev/null 2> "$RUNNER_TEMP/module-error"; then
+              echo "Contributor credentials could read $module."
+              exit 1
+            fi
+            grep -Fqi 'repository not found' "$RUNNER_TEMP/module-error"
+          done
   macos:
     runs-on: macos-15
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_research_launch.py
       - name: Build and test the Rust desktop
         run: |
           export CARGO_TARGET_DIR="$GITHUB_WORKSPACE/lab/target"
@@ -86,6 +90,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -p test_research_launch.py
       - run: cargo test --locked --manifest-path desktop/course-window/Cargo.toml --bin robotutor-research
       - name: Exercise Windows transcript capture and append behavior
         run: |
