@@ -14,6 +14,8 @@ On Windows, run `Robotutor.cmd --research`. On macOS or Linux, `./Robotutor.comm
 
 Open `research/foundation/research/reading/annotated.html` for the uncompressed, annotated paper. The neighboring `foundation.json.gz` contains the machine-readable edition. The foundation's `research/README.md` leads to the current and historical source comparisons. The tutor's `docs/foundation/teaching-harness.md` covers lessons and setup for the GeoGebra and Ketcher editors.
 
+The source build needs Git, Python 3 and Rust with Cargo. On Linux the desktop also needs the GTK 3 and WebKitGTK 4.1 development libraries. On Unix the launcher reads your existing `~/.config/robotutor/pilot.env` build settings. Use a neighboring `research.env` when the private build needs its own cache, toolchain or editor installation. Both locations follow `XDG_CONFIG_HOME` when set.
+
 After a change to the pins, save any module work you want to keep and run `git submodule update --init --checkout -- research/tutor research/foundation`. Starting the public desktop without `--research` requires neither private module.
 
 For one learner's estimated unaided recall, use `/skills N`. The tutor rebuilds each objective's forecast from dated workspace checks and shows its source, number of delayed checks and forecast error when available. Luna receives the active objective's estimate while preparing ordinary lesson questions. [Model and evidence rules](docs/foundation/student-recall.md)

@@ -93,3 +93,23 @@ class ResearchLaunchTests(unittest.TestCase):
         self.assertEqual(call.call_args.args[0][1:], ["--rebuild"])
         self.assertEqual(call.call_args.kwargs["cwd"], launch.ROOT)
         run.assert_not_called()
+
+    @unittest.skipUnless(os.name == "posix", "Local build profiles are a Unix launcher feature")
+    @patch("desktop.launch.launch_research", return_value=0)
+    @patch("desktop.launch.subprocess.call", return_value=0)
+    def test_local_build_profile_loads_once_and_preserves_arguments(self, call, start):
+        config = self.root / "robotutor"
+        config.mkdir()
+        (config / "pilot.env").touch()
+        profile = config / "research.env"
+        profile.touch()
+        args = ["--research", "--terminal", "--workspace", "two words"]
+        with patch("desktop.launch.os.umask"), patch.dict(os.environ, {"XDG_CONFIG_HOME": str(self.root)}, clear=True):
+            launch.main(args)
+            self.assertIn(str(profile), call.call_args.args[0])
+            self.assertEqual(call.call_args.args[0][-len(args):], args)
+            self.assertEqual(call.call_args.kwargs["env"]["ROBOTUTOR_LOADED_PROFILE"], str(profile))
+            os.environ["ROBOTUTOR_LOADED_PROFILE"] = str(profile)
+            launch.main(args)
+            start.assert_called_once_with(launch.ROOT, args[1:])
+        self.assertEqual(call.call_count, 1)

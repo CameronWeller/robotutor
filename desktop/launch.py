@@ -39,7 +39,7 @@ def research_state(env):
     if "XDG_STATE_HOME" in env:
         return Path(env["XDG_STATE_HOME"])
     if os.name == "nt":
-        return Path(env["LOCALAPPDATA"])
+        return Path(env.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
     return Path.home() / ("Library/Application Support" if sys.platform == "darwin" else ".local/state")
 
 
@@ -84,6 +84,18 @@ def main(args):
     if os.name == "posix":
         os.umask(0o077)
     try:
+        if os.name == "posix":
+            config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "robotutor"
+            for profile in (config / "research.env", config / "pilot.env"):
+                if profile.is_file():
+                    if os.environ.get("ROBOTUTOR_LOADED_PROFILE") != str(profile):
+                        env = dict(os.environ, ROBOTUTOR_LOADED_PROFILE=str(profile))
+                        return subprocess.call(
+                            ["bash", "-c", 'set -a; source "$1" || exit $?; shift; exec "$@"',
+                             "robotutor", str(profile), sys.executable, str(ROOT / "desktop" / "launch.py"), *args],
+                            env=env,
+                        )
+                    break
         return launch_research(ROOT, args[1:])
     except subprocess.CalledProcessError as error:
         if error.stderr:
@@ -91,6 +103,9 @@ def main(args):
         if error.cmd[0] == "git":
             print("Research startup requires Git access to both private module repositories.", file=sys.stderr)
         return error.returncode
+    except FileNotFoundError as error:
+        print(f"Research startup needs {error.filename}. Install it or add it to your build PATH.", file=sys.stderr)
+        return 1
     except (OSError, ValueError) as error:
         print(f"Research startup failed. {error}", file=sys.stderr)
         return 1
