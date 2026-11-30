@@ -32,7 +32,7 @@ def initialize_research(root):
     if missing:
         subprocess.run(
             ["git", "submodule", "update", "--init", "--checkout", "--", *missing],
-            cwd=root, check=True,
+            cwd=root, check=True, stdout=sys.stderr,
         )
 
 

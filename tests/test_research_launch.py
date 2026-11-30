@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -26,6 +27,7 @@ class ResearchLaunchTests(unittest.TestCase):
         run.return_value = subprocess.CompletedProcess([], 0, status)
         launch.initialize_research(self.root)
         self.assertEqual(run.call_count, 2)
+        self.assertIs(run.call_args.kwargs["stdout"], sys.stderr)
         self.assertEqual(run.call_args.args[0],
                          ["git", "submodule", "update", "--init", "--checkout", "--", "research/foundation"])
 
