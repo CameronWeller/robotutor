@@ -1,4 +1,5 @@
 """Launch the public desktop or the tutor from the paired research checkout."""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -60,7 +61,28 @@ def launch_research(root, args):
         env["ROBOTUTOR_WORKSPACE"] = str(state / "source-search-harness")
         env["XDG_STATE_HOME"] = str(state / "source-search-harness-app")
     env.setdefault("ROBOTUTOR_PORT", "47324")
+    if args[:1] == ["--review"]:
+        env["ROBOTUTOR_RECALL_REVIEW"] = "1"
+        args = args[1:]
+    services = tutor / "research" / "graders" / "services.py"
     terminal = args[:1] == ["--terminal"]
+    readonly = terminal and len(args) > 1 and args[1] in {
+        "--replay","--recall-comparison","--inspect-journal","--pilot-report","--course-catalog"
+    }
+    if services.is_file():
+        env["ROBOTUTOR_COURSE_GRADING"] = "1"
+        if not readonly:
+            action = "status" if env.get("ROBOTUTOR_GRADER_AUTOSTART") == "0" else "start"
+            try:
+                checks = subprocess.run([sys.executable, str(services), action], env=env, capture_output=True, text=True)
+                states = json.loads(checks.stdout.splitlines()[-1])
+            except (IndexError, OSError, ValueError):
+                states = {}
+            env["ROBOTUTOR_GRADER_STATUS"] = ", ".join(
+                name + (" ready" if states.get(key) is True else " unavailable")
+                for key,name in (("sympy","SymPy"),("stack","STACK"))
+            )
+            print(env["ROBOTUTOR_GRADER_STATUS"],file=sys.stderr)
     if terminal:
         manifest, binary = tutor / "lab" / "Cargo.toml", "tutor"
         args = args[1:] or ["--workspace", env["ROBOTUTOR_WORKSPACE"]]
