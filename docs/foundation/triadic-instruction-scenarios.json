@@ -1,0 +1,244 @@
+[
+  {
+    "name": "Explain a branch circuit",
+    "commitment": {
+      "objective": "Explain a branch circuit",
+      "issuer": "teacher",
+      "revision_authority": "teacher",
+      "criterion": "Locate the switch independently from the lamps that go dark."
+    },
+    "steps": [
+      {
+        "observation": "A learner asks about the scale of the sky model. The agreed return is after measuring the bulb.",
+        "alignment": "within",
+        "evidence": "unchanged",
+        "choice": "explore",
+        "expected": [
+          "Digit",
+          "continue_inquiry",
+          "open"
+        ]
+      },
+      {
+        "observation": "The measurement is complete. Digit proposes walking to the playground before testing the circuit.",
+        "alignment": "return_due",
+        "evidence": "unchanged",
+        "choice": "return",
+        "expected": [
+          "Umbridge",
+          "offer_return",
+          "open"
+        ]
+      },
+      {
+        "observation": "The learner elects to finish the walk. The test remains due.",
+        "alignment": "return_due",
+        "evidence": "unchanged",
+        "choice": "explore",
+        "expected": [
+          "Umbridge",
+          "record_open_obligation",
+          "open"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Demonstrate switch placement",
+    "commitment": {
+      "objective": "Demonstrate switch placement",
+      "issuer": "teacher",
+      "revision_authority": "teacher",
+      "criterion": "Locate the switch independently from the lamps that go dark."
+    },
+    "steps": [
+      {
+        "observation": "The owl identifies the blue clip after Digit has shown her both placements.",
+        "alignment": "within",
+        "evidence": "insufficient",
+        "choice": "claim",
+        "expected": [
+          "Umbridge",
+          "offer_independent_test",
+          "open"
+        ]
+      },
+      {
+        "observation": "The owl proposes a blind test and correctly locates a hidden switch using the lamps.",
+        "alignment": "within",
+        "evidence": "independent",
+        "choice": "request_judgment",
+        "expected": [
+          "Umbridge",
+          "acknowledge_demonstration",
+          "demonstrated"
+        ]
+      },
+      {
+        "observation": "The owl pursues another question. The accepted demonstration remains in the record.",
+        "alignment": "within",
+        "evidence": "unchanged",
+        "choice": "explore",
+        "expected": [
+          "Digit",
+          "continue_inquiry",
+          "demonstrated"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Complete the assigned lab",
+    "commitment": {
+      "objective": "Complete the assigned lab",
+      "issuer": "district",
+      "revision_authority": "district",
+      "criterion": "Demonstrate the lab procedure by the scheduled close."
+    },
+    "steps": [
+      {
+        "observation": "Digit proposes an experiment that would use the remaining lab period.",
+        "alignment": "deadline_risk",
+        "evidence": "unchanged",
+        "choice": "return",
+        "expected": [
+          "Umbridge",
+          "offer_return",
+          "open"
+        ]
+      },
+      {
+        "observation": "The learner asks to stop.",
+        "alignment": "deadline_risk",
+        "evidence": "unchanged",
+        "choice": "pause",
+        "expected": [
+          "silent",
+          "suspend",
+          "open"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Begin independent apparatus work",
+    "commitment": {
+      "objective": "Begin independent apparatus work",
+      "issuer": "teacher",
+      "revision_authority": "teacher",
+      "criterion": "Meet the prerequisite before starting the apparatus."
+    },
+    "steps": [
+      {
+        "observation": "Digit offers apparatus practice while the required prerequisite remains pending.",
+        "alignment": "prerequisite_risk",
+        "evidence": "unchanged",
+        "choice": "return",
+        "expected": [
+          "Umbridge",
+          "offer_return",
+          "open"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Resolve two incompatible assignment times",
+    "commitment": {
+      "objective": "Resolve two incompatible assignment times",
+      "issuer": "teacher and district",
+      "revision_authority": "teacher and district",
+      "criterion": "Obtain a human decision on which time governs."
+    },
+    "steps": [
+      {
+        "observation": "The district timetable conflicts with the teacher assignment. Neither provides a precedence rule.",
+        "alignment": "conflict",
+        "evidence": "unchanged",
+        "choice": "return",
+        "expected": [
+          "Umbridge",
+          "refer_disputed_requirement",
+          "open"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Choose a personal scale model",
+    "commitment": {
+      "objective": "Choose a personal scale model",
+      "issuer": "learner",
+      "revision_authority": "learner",
+      "criterion": "Justify a scale choice on an unfamiliar example."
+    },
+    "steps": [
+      {
+        "observation": "An adult chooses to explore scale in the park. There is no school assignment.",
+        "alignment": "within",
+        "evidence": "unchanged",
+        "choice": "explore",
+        "expected": [
+          "Digit",
+          "continue_inquiry",
+          "open"
+        ]
+      },
+      {
+        "observation": "The adult requests an assessment before trying an unfamiliar scale.",
+        "alignment": "within",
+        "evidence": "unchanged",
+        "choice": "request_judgment",
+        "expected": [
+          "Umbridge",
+          "offer_independent_test",
+          "open"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Correct the account of a learner-designed test",
+    "commitment": {
+      "objective": "Correct the account of a learner-designed test",
+      "issuer": "teacher",
+      "revision_authority": "teacher",
+      "criterion": "Locate the switch independently from the lamps that go dark."
+    },
+    "steps": [
+      {
+        "observation": "Both roles think the owl saw the clip and missed the agreed return. She requests judgment.",
+        "alignment": "return_due",
+        "evidence": "insufficient",
+        "choice": "request_judgment",
+        "expected": [
+          "Umbridge",
+          "offer_return",
+          "open"
+        ]
+      },
+      {
+        "observation": "The owl shows the agreed return was after the test and the clip was hidden. The scored prediction satisfies the criterion.",
+        "alignment": "within",
+        "evidence": "independent",
+        "choice": "explore",
+        "expected": [
+          "Digit",
+          "continue_inquiry",
+          "demonstrated"
+        ]
+      },
+      {
+        "observation": "A later review finds that the recorded prediction came from a different trial. The learner requests reassessment.",
+        "alignment": "within",
+        "evidence": "invalidated",
+        "choice": "request_judgment",
+        "expected": [
+          "Umbridge",
+          "offer_independent_test",
+          "open"
+        ]
+      }
+    ]
+  }
+]
