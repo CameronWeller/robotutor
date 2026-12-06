@@ -1,0 +1,33 @@
+# Contributing to Robotutor
+
+## Start with the public checkout
+
+```sh
+git clone https://github.com/CameronWeller/robotutor.git
+cd robotutor
+```
+
+Don't use `--recurse-submodules` for the public contributor setup. The development archive and private research workspace are optional, and write access to this repository does not grant access to them.
+
+## Run the desktop from source
+
+- **macOS:** With Rust/Cargo and Node.js/npm installed, run `./Robotutor.command`. The launcher builds the desktop and installs its pinned browser dependencies if needed.
+- **Windows:** Run `Robotutor.cmd --rebuild` to build and test the current checkout rather than reusing a previously installed executable. See the [Windows build script](tools/Publish-Windows.ps1) for the native and container build paths. If local policy blocks the build, report the error rather than disabling security controls.
+- **Linux or a headless checkout:** Start with the lab test command below. A native desktop build also needs platform-specific dependencies; see the [README](README.md) and [CI workflow](.github/workflows/ci.yml).
+
+Use the normal launcher without `--research` for a first contributor pass.
+
+## Check your change
+
+Run the locked lab suite and the tests for the component you touched:
+
+```sh
+cargo test --locked --manifest-path lab/Cargo.toml --all-targets
+# For desktop or LMS changes, respectively:
+cargo test --locked --manifest-path desktop/native/Cargo.toml
+cargo test --locked --manifest-path lms/Cargo.toml
+```
+
+For a lesson-reopen review, use a fictional assignment: save a draft, close the lesson, and reopen it. Check whether the lesson, draft, and next action are clear. Report the OS, commit (`git rev-parse --short HEAD`), shortest steps, expected result, and what actually happened. Use fictional data in examples and screenshots.
+
+Keep the first PR small and target `main`. Include what you changed, what you verified, and anything you couldn't test. Update this guide or the README in the same PR if setup, test commands, or contributor access changed. See [AGENTS.md](AGENTS.md) for project-specific rules.
