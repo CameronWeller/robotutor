@@ -1,6 +1,6 @@
 # Robotutor
 
-Robotutor is a Rust tutor for one learner across visits. Start the desktop with Robotutor.command on macOS or Robotutor.cmd on Windows. Run the Linux lab suite with `cargo test --locked --manifest-path lab/Cargo.toml --all-targets`.
+Robotutor is a Rust tutor for one learner across visits. See the [contributor quickstart](CONTRIBUTING.md) for a public checkout, desktop source build, and test commands.
 
 ## Research workspace
 
