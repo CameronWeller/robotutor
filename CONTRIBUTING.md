@@ -12,7 +12,7 @@ Don't use `--recurse-submodules` for the public contributor setup. The developme
 ## Run the desktop from source
 
 - **macOS:** With Rust/Cargo and Node.js 22.12 or later with npm installed, run `./Robotutor.command`. The launcher builds the desktop and installs its pinned browser dependencies if needed.
-- **Windows:** Run `Robotutor.cmd --rebuild` to build and launch the current checkout rather than reusing a previously installed executable. See the [Windows build script](tools/Publish-Windows.ps1) for the native and container build paths. If local policy blocks the build, report the error rather than disabling security controls.
+- **Windows:** For a native build, install Rust/Cargo and the [MSVC C++ build tools and Windows SDK](https://rust-lang.github.io/rustup/installation/windows-msvc.html). Run `Robotutor.cmd --rebuild` to build the current checkout instead of opening a previously installed release. The [Windows build script](tools/Publish-Windows.ps1) can select an isolated build on managed PCs; that path needs an approved Podman or Docker engine. Report policy errors rather than disabling security controls.
 - **Linux or a headless checkout:** Start with the lab test command below. A native desktop build also needs platform-specific dependencies; see the [README](README.md) and [CI workflow](.github/workflows/ci.yml).
 
 Use the normal launcher without `--research` for a first contributor pass.
