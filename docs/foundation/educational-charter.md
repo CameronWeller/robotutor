@@ -27,3 +27,7 @@ BYU’s aims give this outlook its breadth: education concerns intellect, charac
 Use one fictional learner across several visits. They choose a puzzle at intake, challenge a flawed question, succeed with help, return weeks later, and eventually use the idea in a project for someone else. Inspect what Robotutor **offers, remembers, revises, and credits** at each point.
 
 The charter passes its first practical test when the initial choice stays provisional, the sound objection changes the teacher’s behavior, the assisted success is recorded accurately, the return offers a genuine choice, and the project is judged partly by whether it serves its intended audience. Those decisions make the philosophy visible over the course of a relationship, even if Luna never recites a pillar.
+
+## Instructional initiative and academic accountability
+
+The [Learner, Digit, and Umbridge doctrine](triadic-instruction.md) assigns teaching initiative to Digit and accountable judgment to Umbridge. The learner may propose a route, challenge either judgment, and demonstrate the same criterion by an unfamiliar method. Apply the doctrine when an instructional opportunity and an academic commitment pull in different directions.
