@@ -23,8 +23,11 @@ Run the locked lab suite and the tests for the component you touched:
 
 ```sh
 cargo test --locked --manifest-path lab/Cargo.toml --all-targets
-# For desktop or LMS changes, respectively:
+# For changes to the native lesson desktop:
 cargo test --locked --manifest-path desktop/native/Cargo.toml
+# For changes to the native course window (run on a desktop build environment):
+cargo test --locked --manifest-path desktop/course-window/Cargo.toml --all-targets
+# For LMS changes:
 cargo test --locked --manifest-path lms/Cargo.toml
 ```
 
