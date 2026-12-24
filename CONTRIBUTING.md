@@ -17,14 +17,19 @@ Don't use `--recurse-submodules` for the public contributor setup. The developme
 
 Use the normal launcher without `--research` for a first contributor pass.
 
+A fictional lesson is not an offline mode: the ordinary tutor can call Luna via OpenRouter, even when Astra review is disabled. For a no-model-call review, start with the locked component tests below. Only exercise the live lesson UI using a verified isolated fixture that makes no external model calls; if one is unavailable, report that check as blocked.
+
 ## Check your change
 
 Run the locked lab suite and the tests for the component you touched:
 
 ```sh
 cargo test --locked --manifest-path lab/Cargo.toml --all-targets
-# For desktop or LMS changes, respectively:
+# For changes to the native lesson desktop:
 cargo test --locked --manifest-path desktop/native/Cargo.toml
+# For changes to the native course window (run on a desktop build environment):
+cargo test --locked --manifest-path desktop/course-window/Cargo.toml --all-targets
+# For LMS changes:
 cargo test --locked --manifest-path lms/Cargo.toml
 ```
 
