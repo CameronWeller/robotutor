@@ -34,7 +34,7 @@ The contributor suite exercises these decisions with fictional learners.
 
 - During discovery, a learner correction withdraws a proposal that depends on the corrected observation. The tutor waits for agreement before delivering the proposed exercise. [Discovery tests](lab/src/bin/tutor/discovery/tests.rs)
 - Sufficient reasoning can move the learner to a new exercise while the saved assessment still records partial understanding. A guided solution schedules another opportunity to try independently. [Advancement tests](lab/src/bin/tutor/judgment/tests.rs) · [Independent review tests](lab/src/bin/tutor/study.rs)
-- Reopening a native assignment restores its private plan and preserves a draft saved by another writer. The macOS workflow also opens a fictional course page and checks that selecting its assignment returns the expected ID to the lesson. [Draft recovery tests](desktop/native/src/assignment.rs) · [Course handoff check](desktop/check_native_courses.py)
+- Reopening a native assignment restores its private plan and preserves a draft saved by another writer. The macOS workflow also opens a fictional course page that navigates automatically to an assignment URL and checks that the expected ID is returned to the lesson. [Draft recovery tests](desktop/native/src/assignment.rs) · [Course handoff check](desktop/check_native_courses.py)
 
 ## Maintaining the private archive
 
