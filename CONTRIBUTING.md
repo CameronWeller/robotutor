@@ -16,7 +16,8 @@ Don't use `--recurse-submodules` for the public contributor setup. The developme
   - **Before you build:** The [Windows build script](tools/Publish-Windows.ps1) signs the executables. By default it reuses or creates a self-signed `Robotutor Local Development` certificate in your personal certificate store. On managed PCs, the script may also require an approved Podman or Docker engine.
   - **Build this checkout:** From the repository root, run `.\Robotutor.cmd --rebuild` in PowerShell or `Robotutor.cmd --rebuild` in Command Prompt. Without `--rebuild`, the launcher can open a previously installed release.
   - **If Windows blocks a build or launch:** Report the error and run the lab tests below in an approved environment. The launcher switches releases only after each new executable passes its `--version` check.
-- **Linux or a headless checkout:** Start with the lab test command below. A native desktop build also needs platform-specific dependencies; see the [README](README.md) and [CI workflow](.github/workflows/ci.yml).
+- **Linux desktop:** Install Rust/Cargo, Node.js 22.12 or later with npm, and the GTK 3 and WebKitGTK 4.1 development libraries. Run `./Robotutor.command` from the repository root. The public launcher builds the course window and installs Electron if needed, even without `--research`. See the [README](README.md) for Chromium sandbox requirements and the [CI workflow](.github/workflows/ci.yml) for the Ubuntu setup.
+- **Headless checkout:** With Rust/Cargo installed, start with the [locked lab tests](#check-your-change). You don't need to launch the desktop for this check.
 
 Use the normal launcher without `--research` for a first contributor pass.
 
